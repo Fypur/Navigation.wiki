@@ -13,10 +13,10 @@ Format des données recues par l'Arduino :
 
 Ordre (Type) | Données attendues (Payload) | Description
 
-- MOTOR | 4 x int8_t (1 octet chacun) | Définit la vitesse des 4 moteurs : Avant-Droit, Avant-Gauche, Arrière-Droit, Arrière-Gauche.
+-     MOTOR | 4 x int8_t (1 octet chacun) | Définit la vitesse des 4 moteurs : Avant-Droit, Avant-Gauche, Arrière-Droit, Arrière-Gauche.
 - SERVO | 1 x int16_t (2 octets) | Définit la position angulaire du servomoteur avant.
 - STOP | Aucun | Arrête immédiatement tous les moteurs.
-RESETENC | Aucun | Remet à zéro les compteurs des codeurs de roues.
-ULTRASONIC | Aucun | Déclenche une mesure de distance et demande le renvoi du résultat.
-CURRENT | Aucun | Demande le renvoi de la moyenne actuelle de consommation électrique.
+- RESETENC | Aucun | Remet à zéro les compteurs des codeurs de roues.
+- ULTRASONIC | Aucun | Déclenche une mesure de distance et demande le renvoi du résultat.
+- CURRENT | Aucun | Demande le renvoi de la moyenne actuelle de consommation électrique.
 
