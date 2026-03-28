@@ -5,7 +5,7 @@ Here's the link for the docs of the actual base robot https://wiki.dfrobot.com/r
 The motors of the wheels have 6 inputs/outputs, with 6 wires with different colors:
 - Red and black cable: control of the motor. More on this down below.
 - Green cable: Ground Connection of the encoder, here you should make sure to connect all motors to the same ground point.
-- Blue cable: Power supply of the encoder, here you have to carefull to never connect more than 5V.
+- Blue cable: Power supply of the encoder, here you have to be careful to never connect more than 5V.
 - Yellow cable: Signal A of the encoder
 - White cable: Signal B of the encoder
 
