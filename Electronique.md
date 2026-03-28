@@ -32,7 +32,8 @@ When setting the direction pin to HIGH, you are telling the robot to go backward
 
 ## Example
 In the arduino code, if you want to spin the front right wheel backwards with a speed of 120, you would write
-```digitalWrite(7, HIGH);
+```c
+digitalWrite(7, HIGH);
 analogWrite(6, 120);
 ```
 ## Extra comments
