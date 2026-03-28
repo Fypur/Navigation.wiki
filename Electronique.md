@@ -19,10 +19,24 @@ On the Romeo Board, the speed and direction pins of both motors can be found on 
 On the Cherokey Board, for the motor M1, the speed pin is D5:M1_PMW, and the direction pin D4:M1_EN. Same for the motor M2, speed pin is D6:M2_PMW, and the direction pin D7:M2_EN.
 
 ## Pin layout
+Certain pins have been assigned to control the speed and direction of each motors (by connecting them to their speed/direction pins). Here's a table detailing which control pins are linked to which speed/direction pins. These control pins are the ones you mess with in arduino.
+| Motor Position | Direction Pin (Digital) | Speed Pin (PWM) |
+| :--- | :---: | :---: |
+| **Front Left** | 8 | 9 |
+| **Front Right** | 7 | 6 |
+| **Back Left** | 2 | 3 |
+| **Back Right** | 4 | 5 |
 
+##Direction
+When setting the direction pin to HIGH, you are telling the robot to go backwards, when setting it to LOW, you are telling it to go forwards.
+
+## Example
+In the arduino code, if you want to spin the front right wheel backwards with a speed of 120, you would write
+```digitalWrite(7, HIGH);
+analogWrite(6, 120);
+```
 ## Extra comments
 
+The wheels often don't spin at all if their speed is set below 50, this is probably because there is too much friction and the robot doesn't exert enough torque. This is just a theory though.
+
 The front right wheel of the robot spins in the opposite direction as every other motor, probably because the robot's motor was put there that way. Therefore in the arduino code, when told to go forwards, this motor will spin backwards and vice-versa.
-
-
-The encoder signals can be used to read off both the direction of rotation and the speed of rotation. The encoder outputs 11 pulses per revolution. However, the gear ratio of 21.3 must also be taken into account. The end result is 234.3 pulses per revolution.
