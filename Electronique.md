@@ -24,7 +24,7 @@ Certain pins have been assigned to control the speed and direction of each motor
 | :--- | :---: | :---: |
 | **Front Left** | 8 | 9 |
 | **Front Right** | 7 | 6 |
-| **Back Left** | 2 | 3 |
+| **Back Left** | 12 | 11 |
 | **Back Right** | 4 | 5 |
 
 ##Direction
