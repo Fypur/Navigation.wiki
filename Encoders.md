@@ -1,5 +1,3 @@
-pulled data using encoders on arduino,
-
 if you ever want to use the encoders using the arduino, make sure to plug in the B signal of the encoder (white wire) into a interrupt pin (that is pin 2 or 3). This is because in the code, an interrupt is called whenever this signal goes from HIGH to LOW. An interrupt is when the whole code stops to execute a specific function then resumes.
 
 The robot doesn't go straight when sending the same speed to every wheel. Therefore using the encoders, we've measured the RPM of each wheel when sent a speed from 40 to 255 (https://docs.google.com/spreadsheets/d/10tjVdNmvFw78Esv9ruTor67rxDjw4UTeTHwLq8nGMzs/edit?gid=1785293800#gid=1785293800
