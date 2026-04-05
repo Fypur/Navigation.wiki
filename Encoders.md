@@ -1,6 +1,8 @@
-## Encoders Setup
+## Encoder Hardware Configuration for Arduino
 
-if you ever want to use the encoders using the arduino, make sure to plug in the B signal of the encoder (white wire) into a interrupt pin (that is pin 2 or 3). This is because in the code, an interrupt is called whenever this signal goes from HIGH to LOW. An interrupt is when the whole code stops to execute a specific function then resumes.
+The encoders using the normal setup should be used by being plugged into the raspberry pi. If for some reason you want to utilize them with the Arduino (Romeo BLE board), the B signal (white wire) must be connected to a dedicated External Interrupt pin (specifically Pin 2 or Pin 3 on the Romeo BLE board).
+
+The firmware utilizes a FALLING edge trigger, meaning the processor pauses its main loop to execute an Interrupt Service Routine every time the signal transitions from HIGH to LOW. This ensures high-precision pulse counting that cannot be achieved through standard digital polling.
 
 ## Software-Based Drive Correction via Polynomial Regression
 
