@@ -19,4 +19,3 @@ Ordre (Type) | Données attendues (Payload) | Description
 - RESETENC | Aucun | Remet à zéro les compteurs des codeurs de roues.
 - ULTRASONIC | Aucun | Déclenche une mesure de distance et demande le renvoi du résultat.
 - CURRENT | Aucun | Demande le renvoi de la moyenne actuelle de consommation électrique.
-
