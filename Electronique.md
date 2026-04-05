@@ -2,8 +2,8 @@
 All of these documentation files have been copied over to the Documentation folder of the repo just in case they're not available in the future.
 - [Omniwheels Manual](https://joy-it.net/files/files/Produkte/COM-Motor06/COM-Motor06_Manual_2023-04-24.pdf)
 - [Omniwheels Datasheet](https://joy-it.net/files/files/Produkte/COM-Motor06/COM-Motor06-Datasheet.pdf)
-- [Base Robot (Cherokey 4WD)](https://wiki.dfrobot.com/rob0102/)
-- [Romeo BLE Board](https://docs.rs-online.com/237c/0900766b8153d86a.pdf)
+- [Cherokey 4WD (Base Robot)](https://wiki.dfrobot.com/rob0102/)
+- [Romeo BLE Board (Arduino)](https://docs.rs-online.com/237c/0900766b8153d86a.pdf)
 
 Following in a quick recap of what we learned using this documentation. This list isn't exhaustive.
 
