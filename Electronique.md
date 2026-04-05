@@ -1,5 +1,11 @@
-The official docs for the wheels and the Romeo BLE Board can be found under the Documentation folder.
-Here's the link for the docs of the actual base robot https://wiki.dfrobot.com/rob0102/
+## Official Documentation
+All of these documentation files have been copied over to the Documentation folder of the repo just in case they're not available in the future.
+- [Omniwheels Manual](https://joy-it.net/files/files/Produkte/COM-Motor06/COM-Motor06_Manual_2023-04-24.pdf)
+- [Omniwheels Datasheet](https://joy-it.net/files/files/Produkte/COM-Motor06/COM-Motor06-Datasheet.pdf)
+- [Base Robot (Cherokey 4WD)](https://wiki.dfrobot.com/rob0102/)
+- [Romeo BLE Board](https://docs.rs-online.com/237c/0900766b8153d86a.pdf)
+
+Following in a quick recap of what we learned using this documentation. This list isn't exhaustive.
 
 ## Wheels Input/Output
 The motors of the wheels have 6 inputs/outputs, with 6 wires with different colors:
@@ -9,7 +15,7 @@ The motors of the wheels have 6 inputs/outputs, with 6 wires with different colo
 - Yellow cable: Signal A of the encoder
 - White cable: Signal B of the encoder
 
-## Motor control:
+## Motor control
 The red and  black cables are linked up with the Romeo BLE Board (Arduino UNO) or the base board of the robot (Cherokey 4WD) on green slots with screws. These special slots are called motor controls. They're used instead of just connecting the pins to the motors because they can spit out more power and they include certain safeties to protect the electronics board when working with motors. The Cherokey 4WD (base of the robot) includes 4 of those pins but only 2 can be used independently (so if we wired all 4 wheels up to it, we wouldn't be able to control all 4 independently, but only control them in pairs of 2). Therefore we use the two extra motor controls on the Romeo BLE Board.
 
 The way the motors are actually controlled is through 2 special pins, the speed pin and the direction pin. The speed pin receives a PMW signal (using analogWrite in code) from the arduino representing a value between 0 and 255. It represents the actual speed of the wheels. The direction pin is set to HIGH or LOW (using digitalWrite in code) and it represents the direction the wheels are spinning.
