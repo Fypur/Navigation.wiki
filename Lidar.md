@@ -1,33 +1,60 @@
- # Noeud Lidar - RPLidar C1
+# Lidar Node — RPLidar C1
  
- Ce noeud fait le pont entre le driver officiel  Slamtec (rplidar-ros) et le reste
- de l'architecture ROS du robot.
+This node acts as a bridge between the official Slamtec driver ([rplidar-ros](https://github.com/Slamtec/sllidar_ros2?tab=readme-ov-file)) and the rest of the robot's ROS architecture.
  
- ## Pré-requis :
- Le driver C1 doit tourner en parallèle :
+---
+ 
+## Prerequisites
+ 
+The C1 driver must be running in parallel:
+ 
 ```bash
-ros2 run rplidar_ros rplidar_node
-      --ros-args
-      -p serial_port :=/dev/ttyUSB0
-      -p serial_baudrate:=460800
-      -p scan_mode := DenseBoost
-      -p frame_id:=laser
+ros2 run rplidar_ros rplidar_node \
+  --ros-args \
+  -p serial_port:=/dev/ttyUSB0 \
+  -p serial_baudrate:=460800 \
+  -p scan_mode:=DenseBoost \
+  -p frame_id:=laser
 ```
-
-Ou via le launch file `robot_launch.py`
-
-Paramètres ROS déclarés (modifiables) :
-- `min_distance` (float, defaut 0.05m) : distance min valide
-- `max_distance` (float, defaut 6.0m) : distance max valide
-- `obstacle_range` (float, defaut 0.5m) : seuil de publication /robot/lidar_obstacles   
-
-## LIDAR OUTPUT : 
- - Possibles types de donnees :
-      - Distance (mm) : Distance courante mesurée entre le corps rotatif du LIDAR et le point de l'obstacle le plus proche
-      - Angle (degre entre 0 et 360) : Angle de la direction courante relative à l'orientation du LIDAR
-      - Start Signal (valeur booleenne) : Flag d'un nouveau tour de scan 
-      - Checksum
- - Format du flux de données : 
-
-   |0|(d[n-1], theta[n-1]) , |0|(d[n], theta[n]), |1|(d[0], theta[0]), |0|(d[1], theta[1]) ...
-                                                  || Flag du nouveau tour
+ 
+Alternatively, use the `robot_launch.py` launch file.
+ 
+---
+ 
+## ROS Parameters
+ 
+The following parameters can be configured at runtime:
+ 
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `min_distance` | `float` | `0.05 m` | Minimum valid measurement distance |
+| `max_distance` | `float` | `6.0 m` | Maximum valid measurement distance |
+| `obstacle_range` | `float` | `0.5 m` | Distance threshold for publishing to `/robot/lidar_obstacles` |
+ 
+---
+ 
+## Lidar Output
+ 
+### Data Types
+ 
+Each scan point exposes the following fields:
+ 
+| Field | Type | Description |
+|---|---|---|
+| **Distance** | `float` (mm) | Distance measured between the rotating LIDAR body and the nearest obstacle |
+| **Angle** | `float` (0–360°) | Direction angle relative to the LIDAR's orientation |
+| **Start Signal** | `bool` | Flag indicating the start of a new scan revolution |
+| **Checksum** | — | Data integrity check value |
+ 
+### Data Stream Format
+ 
+Points are streamed sequentially. The `Start Signal` flag is set to `1` on the first point of each new revolution:
+ 
+```
+|0|(d[n-1], θ[n-1])  |0|(d[n], θ[n])  |1|(d[0], θ[0])  |0|(d[1], θ[1])  ...
+                                         ↑
+                                    New revolution flag
+```
+ 
+> **Legend:** `|0|` / `|1|` = Start Signal value — `d` = distance (mm) — `θ` = angle (degrees)
+ 
