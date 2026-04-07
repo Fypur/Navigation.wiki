@@ -5,19 +5,21 @@
  
  ## Pré-requis :
  Le driver C1 doit tourner en parallèle :
-  `ros2 run rplidar_ros rplidar_node \`
-      `--ros-args `
-      `-p serial_port :=/dev/ttyUSB0`
-      `-p serial_baudrate:=460800`
-      `-p scan_mode := DenseBoost`
-      `-p frame_id:=laser`
+```bash
+ros2 run rplidar_ros rplidar_node
+      --ros-args
+      -p serial_port :=/dev/ttyUSB0
+      -p serial_baudrate:=460800
+      -p scan_mode := DenseBoost
+      -p frame_id:=laser
+```
 
 Ou via le launch file `robot_launch.py`
 
 Paramètres ROS déclarés (modifiables) :
-    - `min_distance` (float, defaut 0.05m) : distance min valide
-    - `max_distance` (float, defaut 6.0m) : distance max valide
-    - `obstacle_range` (float, defaut 0.5m) : seuil de publication /robot/lidar_obstacles   
+- `min_distance` (float, defaut 0.05m) : distance min valide
+- `max_distance` (float, defaut 6.0m) : distance max valide
+- `obstacle_range` (float, defaut 0.5m) : seuil de publication /robot/lidar_obstacles   
 
 ## LIDAR OUTPUT : 
  - Possibles types de donnees :
