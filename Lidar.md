@@ -3,6 +3,10 @@
 This node acts as a bridge between the official Slamtec driver ([rplidar-ros](https://github.com/Slamtec/sllidar_ros2?tab=readme-ov-file)) and the rest of the robot's ROS architecture.
  
 ---
+## Overview
+This node is responsible for processing raw laser scan data from the RPLidar C1. It filters outliers, restricts the measurement range, and detects nearby obstacles to trigger safety behaviors (such as an emergency stop).
+
+---
  
 ## Prerequisites
  
