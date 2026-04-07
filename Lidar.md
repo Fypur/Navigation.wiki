@@ -7,7 +7,17 @@ This node acts as a bridge between the official Slamtec driver ([rplidar-ros](ht
 This node is responsible for processing raw laser scan data from the RPLidar C1. It filters outliers, restricts the measurement range, and detects nearby obstacles to trigger safety behaviors (such as an emergency stop).
 
 ---
- 
+
+ ## Dependencies
+
+Before building or running this node, ensure all required ROS 2 dependencies are installed. Navigate to the root of your workspace (e.g., `~/robot_ws`) and run:
+
+```bash
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+
+---
+
 ## Prerequisites
  
 The C1 driver must be running in parallel:
