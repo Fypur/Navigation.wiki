@@ -1,2 +1,0 @@
-## Overview
-This node is responsible for processing raw laser scan data from the RPLidar C1. It filters outliers, restricts the measurement range, and detects nearby obstacles to trigger safety behaviors (such as an emergency stop).
