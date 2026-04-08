@@ -1,26 +1,8 @@
-# Lidar Node — RPLidar C1
- 
-This node acts as a bridge between the official Slamtec driver ([rplidar-ros](https://github.com/Slamtec/sllidar_ros2?tab=readme-ov-file)) and the rest of the robot's ROS architecture.
- 
----
-## Overview
-This node is responsible for processing raw laser scan data from the RPLidar C1. It filters outliers, restricts the measurement range, and detects nearby obstacles to trigger safety behaviors (such as an emergency stop).
-
----
-
- ## Dependencies
-
-Before building or running this node, ensure all required ROS 2 dependencies are installed. Navigate to the root of your workspace (e.g., `~/robot_ws`) and run:
-
-```bash
-rosdep update
-rosdep install --from-paths src --ignore-src -r -y
-```
----
+The Lidar ROS node acts as a bridge between the official Slamtec ROS node ([rplidar-ros](https://github.com/Slamtec/sllidar_ros2?tab=readme-ov-file)) and the rest of the robot's ROS architecture. It intercepts the messages from the `/scan` topic containing the raw lidar scan, then filters outliers and restricts the measurement range. The Lidar used is the [RPLidar C1 from Slamtec](https://www.slamtec.com/en/c1).
 
 ## Prerequisites
  
-The C1 driver must be running in parallel:
+The C1 ros node must be running in parallel. Either use the launch file `robot_launch.py` or run
  
 ```bash
 ros2 run rplidar_ros rplidar_node \
@@ -29,10 +11,7 @@ ros2 run rplidar_ros rplidar_node \
   -p serial_baudrate:=460800 \
   -p scan_mode:=DenseBoost \
   -p frame_id:=laser
-```
- 
-Alternatively, use the `robot_launch.py` launch file.
- 
+``` 
 ---
  
 ## ROS Parameters
@@ -47,28 +26,13 @@ The following parameters can be configured at runtime:
  
 ---
  
-## Lidar Output
- 
-### Data Types
- 
-Each scan point exposes the following fields:
- 
-| Field | Type | Description |
-|---|---|---|
-| **Distance** | `float` (m) | Distance measured between the rotating LIDAR body and the nearest obstacle |
-| **Angle** | `float` (0–360°) | Direction angle relative to the LIDAR's orientation |
-| **Start Signal** | `bool` | Flag indicating the start of a new scan revolution |
-| **Checksum** | — | Data integrity check value |
- 
-### Data Stream Format
- 
-Points are streamed sequentially. The `Start Signal` flag is set to `1` on the first point of each new revolution:
- 
-```
-|0|(d[n-1], θ[n-1])  |0|(d[n], θ[n])  |1|(d[0], θ[0])  |0|(d[1], θ[1])  ...
-                                         ↑
-                                    New revolution flag
-```
- 
-> **Legend:** `|0|` / `|1|` = Start Signal value — `d` = distance (mm) — `θ` = angle (degrees)
- 
+## Raw Lidar Output
+
+The raw lidar output is a message of type LaserScan. The params we're interested in are `angle_min`, `angle_max` and `angle_increment` for the angle, and `ranges` for the distances. The C1 lidar always does a full spin before sending a message so you can expect `angle_min` and `angle_max` to always be equal to -3.14 and 3.14 respectively. Therefore all values in the list of distances `ranges` are for all the angles between -3.14 and 3.14 with a step of `angle_increment` (which is about 0.08 rad). The distances in `ranges` are measured in meters, all angle values are in radiants.
+
+## Visualizer
+
+You can visualize the Lidar output using
+```bash
+ros2 run simulation lidar_visualizer
+``` 
