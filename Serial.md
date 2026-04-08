@@ -1,5 +1,3 @@
-# Serial
-
 ## Docs
 Serial communication is done using the [robust serial](https://github.com/araffin/arduino-robust-serial) protocol, explained in this [article](https://medium.com/@araffin/simple-and-robust-computer-arduino-serial-communication-f91b95596788). Everything is implemented within the `serial.py` file on the raspberry pi side, whilst it is implemented within `orders.h` `serial.cpp` and `main.cpp`. Examples of the protocol can be found within the robust serial repository.
 
