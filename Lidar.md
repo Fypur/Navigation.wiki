@@ -55,7 +55,7 @@ Each scan point exposes the following fields:
  
 | Field | Type | Description |
 |---|---|---|
-| **Distance** | `float` (mm) | Distance measured between the rotating LIDAR body and the nearest obstacle |
+| **Distance** | `float` (m) | Distance measured between the rotating LIDAR body and the nearest obstacle |
 | **Angle** | `float` (0–360°) | Direction angle relative to the LIDAR's orientation |
 | **Start Signal** | `bool` | Flag indicating the start of a new scan revolution |
 | **Checksum** | — | Data integrity check value |
