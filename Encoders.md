@@ -13,3 +13,14 @@ In control.py, we implemented 4th-degree or lower polynomial functions for each 
 - Uses the find_matching_wheel_speed function to determine the specific PWM values required for the other three motors to match that target RPM.
 
 For example, a requested speed of 200 for the Front Left wheel is remapped (to approximately 186) to synchronize its output with the Front Right. This normalization ensures the robot maintains a straight trajectory in both forward and reverse directions.
+
+## Pin Map
+
+GPIO Pin map : https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio
+
+| Position | Signal A GPIO Pin | Signal B GPIO Pin |
+| :--- | :--- | :--- |
+| Back Left | 2 | 3 |
+| Back Right | 19 | 26 |
+| Front Left | 17 | 27 |
+| Front Right | 20 | 21 |
