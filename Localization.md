@@ -1,6 +1,6 @@
 ## Overview
 
-The ```localization``` node acts as the "spatial brain" of the robot. Its primary role is to fuse data from the internal sensors (motors encoders) and external sensors (Lidar) to provide a real-time estimate of the robot's potsition ```(x,y)``` and orientation ```(theta)``` within its environment.
+The ```localization``` node acts as the "spatial brain" of the robot. Its primary role is to fuse data from the internal sensors (motors encoders) and external sensors (Lidar) to provide a real-time estimate of the robot's potsition ($x,y$) and orientation ```($ \theta $)``` within its environment.
 
 ## ROS2 Interface
 ### Subscription (Inputs)
