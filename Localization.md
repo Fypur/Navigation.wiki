@@ -9,7 +9,7 @@ The ```localization``` node acts as the "spatial brain" of the robot. Its primar
 |`/robot/encoders` | `msgs/msg/RPMs` | Rotational speed of the 4 wheels (FL, FR, RL, RR). |
 | `/robto/lidar` | `msgs/msg/Lidar` | Scan data (angles and distances for environment matching. |
 
-### ublication (Outputs)
+### Publication (Outputs)
 | Topic | Type | Description |
 | :--- | :--- | :--- |
 | `/robot/pos` | `geometry_msgs/msg/Pose2D` | Estimated robot pose ($x, y, \theta$) in the world frame.|
