@@ -1,3 +1,7 @@
+DONT FORGET TO DO THIS BEFORE PASSING THE PROJECT:
+Remove github logins in raspi
+Remove raspi ssh key from github
+
 ROS2 is supported on Ubuntu.
 If on Windows : Install WSL2 with ubuntu
 Install WSL2 extension for vscode
