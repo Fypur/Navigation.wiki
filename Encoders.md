@@ -1,3 +1,14 @@
+## Raspi Pin Map
+
+GPIO Pin map : https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio
+
+| Position | Signal A GPIO Pin | Signal B GPIO Pin |
+| :--- | :--- | :--- |
+| Front Left | 17 | 27 |
+| Front Right | 20 | 21 |
+| Back Right | 19 | 26 |
+| Back Left | 2 | 3 |
+
 ## Encoder Hardware Configuration for Arduino
 
 The encoders using the normal setup should be used by being plugged into the raspberry pi. If for some reason you want to utilize them with the Arduino (Romeo BLE board), the B signal (white wire) must be connected to a dedicated External Interrupt pin (specifically Pin 2 or Pin 3 on the Romeo BLE board).
@@ -13,14 +24,3 @@ In control.py, we implemented 4th-degree or lower polynomial functions for each 
 - Uses the find_matching_wheel_speed function to determine the specific PWM values required for the other three motors to match that target RPM.
 
 For example, a requested speed of 200 for the Front Left wheel is remapped (to approximately 186) to synchronize its output with the Front Right. This normalization ensures the robot maintains a straight trajectory in both forward and reverse directions.
-
-## Pin Map
-
-GPIO Pin map : https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio
-
-| Position | Signal A GPIO Pin | Signal B GPIO Pin |
-| :--- | :--- | :--- |
-| Back Left | 2 | 3 |
-| Back Right | 19 | 26 |
-| Front Left | 17 | 27 |
-| Front Right | 20 | 21 |
