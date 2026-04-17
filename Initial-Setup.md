@@ -41,7 +41,7 @@ ssh navigation@<the_ip_you_found>
 ```
 so for example, on Fares' hotspot, if I found the ip `10.150.103.44`
 ```bash
-ssh navigation@10.150.103
+ssh navigation@10.150.103.44
 ```
 ssh will ask you for a password, it is `navigation`.
 
