@@ -51,3 +51,6 @@ The `_run_icp` function executes the following loop:
 
 1. **Association:** For each point in the current scan, the algorithm finds the geometrically closest point in the reference scan.
 2. **Estimation (SVD):** It calculates the transformation matrix — translation $(\Delta x, \Delta y)$ and rotation $(\Delta \theta)$ — that minimizes the average distance (mean squared error) between all these point pairs.
+
+### How to extract Rotation via SVD
+While computing the translation ($\Delta x, \Delta y$) between two Lidar scans is relatively straightforward by comparing their centroids, determining the precise rotation angle ($\Delta \theta$) is mathematically complex. To solve this efficiently, our ICP algorithm utilizes **Singular Value Decomposition (SVD)**. Once the paired points from both scans are centered around the origin, we calculate their cross-covariance matrix. SVD is then applied to decompose this matrix, allowing us to isolate and extract the mathematically optimal rotation matrix ($R$). This linear algebra technique guarantees the most accurate angular alignment possible, minimizing the mean squared error even when the Lidar data contains noise or slight distortions.
