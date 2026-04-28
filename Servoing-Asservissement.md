@@ -11,4 +11,9 @@ setkp <wheel_id> <new_value>
 ```
 The wheel ids can be frontleft, frontright, backright or backleft. Each wheel has it's own kp, ki and kd.
 
-Here example
+Here are some examples
+```bash
+setkp frontleft 0.4
+setkp frontleft 0.4
+setkp frontleft 0.4
+```
