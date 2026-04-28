@@ -14,6 +14,6 @@ The wheel ids can be frontleft, frontright, backright or backleft. Each wheel ha
 Here are some examples
 ```bash
 setkp frontleft 0.4
-setkp frontleft 0.4
-setkp frontleft 0.4
+setkd backright 2.9
+setki backleft 1.2
 ```
