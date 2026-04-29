@@ -9,12 +9,6 @@ GPIO Pin map : https://www.raspberrypi.com/documentation/computers/raspberry-pi.
 | Back Right | 19 | 26 |
 | Back Left | 2 | 3 |
 
-## Encoder Hardware Configuration for Arduino
-
-The encoders using the normal setup should be used by being plugged into the raspberry pi. If for some reason you want to utilize them with the Arduino (Romeo BLE board), the B signal (white wire) must be connected to a dedicated External Interrupt pin (specifically Pin 2 or Pin 3 on the Romeo BLE board).
-
-The firmware utilizes a FALLING edge trigger, meaning the processor pauses its main loop to execute an Interrupt Service Routine every time the signal transitions from HIGH to LOW. This ensures high-precision pulse counting that cannot be achieved through standard digital polling.
-
 ## Software-Based Drive Correction via Polynomial Regression
 
 The robot initially exhibited a significant drift to the left because identical PWM signals resulted in varying wheel RPMs. To correct this, we [profiled the motor performance](https://docs.google.com/spreadsheets/d/10tjVdNmvFw78Esv9ruTor67rxDjw4UTeTHwLq8nGMzs/edit?gid=1785293800#gid=1785293800) by measuring the actual RPM of each wheel across a range of speeds (40–255).
