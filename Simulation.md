@@ -519,8 +519,7 @@ source install/setup.bash
 ros2 run simulation simulation
 ```
 
-# Simulation - Usage
-# Guide d'Utilisation du Jumeau Numérique
+# Guide d'Utilisation de la Simulation
 
 ## Démarrage Rapide
 
