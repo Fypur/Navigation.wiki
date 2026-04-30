@@ -1,4 +1,4 @@
-# Architecture Optimisée - Simulation + Control Réel
+# Architecture
 
 Philosophie
 
