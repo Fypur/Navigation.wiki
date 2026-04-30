@@ -229,42 +229,6 @@ Optimisations
    FPS = 5  # Au lieu de 10
    ```
 
-## Cas de Test
-
-Test 1: Mouvement basique
-```bash
-ros2 run simulation simulation
-ros2 run robot console
-
-# En console : z (avancer), puis s (reculer)
-# Le robot doit bouger en avant/arrière dans la fenêtre
-```
-
-Test 2: Rotation
-```bash
-# En console : q (tourner), e (tourner)
-# Le robot doit pivoter
-```
-
-Test 3: Obstacle avoidance
-```bash
-ros2 run simulation simulation
-ros2 run robot automatic
-
-# En console : auto_enable on, auto_goal 2 2
-# Le robot doit contourner les obstacles
-```
-
-Test 4: Odometry vs réalité
-```bash
-# Terminal 1
-ros2 run simulation simulation
-
-# Terminal 2
-ros2 topic hz /robot/pos /robot/encoders
-
-# Le robot doit avoir la même position en simulation et en odometry
-```
 ## Notes d'Implémentation
 
 ### Cinématique du Robot
