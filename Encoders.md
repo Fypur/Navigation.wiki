@@ -1,6 +1,5 @@
 ## Raspi Pin Map
 
-GPIO Pin map : https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio
 
 | Position | Signal A GPIO Pin | Signal B GPIO Pin |
 | :--- | :--- | :--- |
@@ -8,6 +7,9 @@ GPIO Pin map : https://www.raspberrypi.com/documentation/computers/raspberry-pi.
 | Front Right | 20 | 21 |
 | Back Right | 19 | 26 |
 | Back Left | 2 | 3 |
+
+![GPIO Pin Map](https://www.raspberrypi.com/documentation/computers/images/GPIO.png?hash=335edaa0c254546813319d80556f842f)
+
 
 ## Software-Based Drive Correction via Polynomial Regression
 
