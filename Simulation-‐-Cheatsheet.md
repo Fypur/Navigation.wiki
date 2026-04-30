@@ -1,5 +1,3 @@
-# Pense-Bête - Simulation Optimisée
-
 ##  Démarrage rapide
 
 ```bash
