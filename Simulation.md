@@ -1,6 +1,6 @@
 # Architecture Optimisée - Simulation + Control Réel
 
-## Philosophie
+Philosophie
 
 La simulation simule **uniquement** ce qui dépend du matériel:
 - **Capteurs physiques** : lidar, encoders
@@ -86,7 +86,7 @@ Source: control.py (nœud réel, utilise PID pour convertir RPM → PWM)
 
 ---
 
-## Cycle de Contrôle (10 Hz)
+Cycle de Contrôle (10 Hz)
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -127,7 +127,7 @@ Source: control.py (nœud réel, utilise PID pour convertir RPM → PWM)
 
 ## Scénarios d'Utilisation
 
-### Scénario A: Test Manuel Simple
+Scénario A: Test Manuel Simple
 ```bash
 # Terminal 1 - Simulation seule
 ros2 run simulation simulation
@@ -142,7 +142,7 @@ ros2 run robot console
 #  Encoders, lidar, pos sont publiés
 ```
 
-### Scénario B: Navigation Autonome Simulée
+Scénario B: Navigation Autonome Simulée
 ```bash
 # Terminal 1
 ros2 run simulation simulation
@@ -161,7 +161,7 @@ ros2 run robot console
 #  Robot navigue autonomement
 ```
 
-### Scénario C: Avec Localization Réelle
+Scénario C: Avec Localization Réelle
 ```bash
 # Terminal 1
 ros2 run simulation simulation
@@ -208,19 +208,19 @@ PIXELS_PER_METER = 100   # Échelle
 
 ## Chaîne de Vérité
 
-### Vrai Robot
+Vrai Robot
 ```
 PWM → Moteurs → Robot se déplace → Encoders mesurent position
       (Physics Réelle)
 ```
 
-### Simulation
+Simulation
 ```
 PWM → Pymunk Physics → Robot se déplace en simulation → Encoders calculés
       (Identique) ← même conversion que moteurs réels
 ```
 
-### Vérification
+Vérification
 ```
 Si (control.py conversion PWM→RPM) == (simulation conversion PWM→encoders)
     Alors simulation = vraie robot en test virtuel 
@@ -230,7 +230,7 @@ Sinon
 
 ## Validation
 
-### Test 1: PWM Reçus Correctement
+Test 1: PWM Reçus Correctement
 ```bash
 # Terminal 1
 ros2 run simulation simulation
@@ -243,7 +243,7 @@ ros2 topic echo /robot/wheels
 # Vous devriez voir PWM qui change
 ```
 
-### Test 2: Encoders Calculés Correctement
+Test 2: Encoders Calculés Correctement
 ```bash
 # Avancer 10 secondes avec console
 ros2 run robot console
@@ -255,7 +255,7 @@ ros2 topic echo /robot/encoders
 #  Doivent correspondre à la vitesse affichée pygame
 ```
 
-### Test 3: Navigation Autonome
+Test 3: Navigation Autonome
 ```bash
 ros2 run simulation simulation
 ros2 run robot control
@@ -268,19 +268,7 @@ ros2 run robot console
 
 ---
 
-##  Insights Techniques
-
-### Pourquoi /robot/wheels et pas /robot/command ?
-
-| Critère | /robot/command | /robot/wheels |
-|---------|---|---|
-| **Vient de** | console/automatic | control.py (réel) |
-| **Type** | RPMs (abstrait) | PWM (moteur) |
-| **Réalisme** | Moins | Plus (reflète moteur) |
-| **Déterminism** | Haut | Plus haut (contrôle réel) |
-| **Dépendance** | control.py optionnel | control.py obligatoire |
-
-→ `/robot/wheels` = input réaliste et deterministic
+##  Détails Techniques
 
 ### Conversion PWM → Vitesse
 
