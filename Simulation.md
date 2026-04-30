@@ -14,7 +14,7 @@ La simulation **utilise** le code réel:
 
 ---
 
-## Architecture Complète
+## Schéma
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
