@@ -1,6 +1,6 @@
 # Pense-Bête - Simulation Optimisée
 
-##  Démarrage en 30 secondes
+##  Démarrage rapide
 
 ```bash
 # Terminal 1 - Simulation
@@ -30,7 +30,7 @@ Une seule source de vérité
 
 ##  Topics Clés
 
-### Input (Simulation reçoit)
+Input (Simulation reçoit)
 ```
 /robot/wheels
   ← front_left_wheel_speed (PWM: -255 à +255)
@@ -41,7 +41,7 @@ Une seule source de vérité
 Source: nœud control.py (réel)
 ```
 
-### Output (Simulation publie)
+Output (Simulation publie)
 ```
 /robot/encoders      → RPM réels (calculés cinématiquement)
 /robot/lidar         → Scan 360°
@@ -54,7 +54,7 @@ Source: nœud control.py (réel)
 
 ##  Scénarios
 
-### Scénario A: Test Manuel Complet
+Scénario A: Test Manuel Complet
 ```bash
 # Terminal 1
 ros2 run simulation simulation
@@ -74,7 +74,7 @@ Encoders publiés (réalistes)
 Lidar publié (360°)
 ```
 
-### Scénario B: Navigation Autonome
+Scénario B: Navigation Autonome
 ```bash
 # Terminal 1
 ros2 run simulation simulation
@@ -90,7 +90,7 @@ ros2 run robot console
 # Commandes: auto_enable on, auto_goal 2.0 2.0
 ```
 
-### Scénario C: Avec Localization
+Scénario C: Avec Localization
 ```bash
 # Terminal 1
 ros2 run simulation simulation
@@ -125,14 +125,14 @@ Simulation
 
 ## Tests Rapides
 
-### Test 1: Ça démarre?
+Test 1: Ça démarre?
 ```bash
 ros2 run simulation simulation
 #  Fenêtre pygame
 #  Robot au centre
 ```
 
-### Test 2: Control connect?
+Test 2: Control connect?
 ```bash
 # Terminal 2
 ros2 run robot control
@@ -144,7 +144,7 @@ ros2 topic echo /robot/wheels
 #  PWM doivent changer
 ```
 
-### Test 3: Simulation reçoit?
+Test 3: Simulation reçoit?
 ```bash
 # Monitor encoders
 ros2 topic echo /robot/encoders
@@ -153,7 +153,7 @@ ros2 topic echo /robot/encoders
 #  Doivent croître/décroire avec z/s
 ```
 
-### Test 4: Auto-navigation?
+Test 4: Auto-navigation?
 ```bash
 ros2 run simulation simulation
 ros2 run robot control
