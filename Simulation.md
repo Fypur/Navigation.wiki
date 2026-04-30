@@ -178,55 +178,6 @@ ros2 run robot console
 #  Localization fuse encoders + lidar
 #  /robot/pos utilisé par automatic
 ```
-
----
-
-##  Points Clés de l'Implémentation
-
-### 1. Conversion PWM → Vitesse Simulation
-
-```python
-def wheels_callback(self, msg: WheelSpeeds):
-    # PWM: -255 à +255
-    # Conversion: PWM 255 = 160 RPM = vitesse max moteur
-    
-    conversion_factor = (160.0 / 255.0) * (2 * math.pi * WHEEL_RADIUS / 60.0) * PIXELS_PER_METER
-    # = (160 RPM to m/s) × (PIXELS_PER_METER conversion)
-    # = ~67 pixels/s pour PWM 255
-    
-    self.current_wheel_speeds[i] = (msg.pwm / 255.0) * conversion_factor
-```
-
-### 2. Calcul des Encoders (RPM Réels)
-
-```python
-def _update_encoders(self):
-    # Vitesse physique réelle (pixels/s) → RPM
-    
-    conversion_factor = (1.0 / PIXELS_PER_METER) / (2 * math.pi * WHEEL_RADIUS) * 60.0
-    
-    self.current_rpms[i] = wheel.speed * conversion_factor
-    
-    #  Reflète fidèlement le mouvement physique
-    #  Peut être utilisé par localization réelle
-```
-
-### 3. Odometry Simple
-
-```python
-def _update_odometry(self):
-    # Position réelle du robot (pour jumeau numérique parfait)
-    # En production, utiliserait intégration encoders
-    
-    real_x = self.robot.body.position.x / PIXELS_PER_METER
-    real_y = self.robot.body.position.y / PIXELS_PER_METER
-    real_theta = self.robot.body.angle
-    
-    self.est_x = real_x * PIXELS_PER_METER
-    self.est_y = real_y * PIXELS_PER_METER
-    self.est_theta = real_theta
-```
-
 ---
 
 ## Configuration
@@ -257,7 +208,7 @@ PIXELS_PER_METER = 100   # Échelle
 
 ## Chaîne de Vérité
 
-### Vraie Robot
+### Vrai Robot
 ```
 PWM → Moteurs → Robot se déplace → Encoders mesurent position
       (Physics Réelle)
@@ -276,33 +227,6 @@ Si (control.py conversion PWM→RPM) == (simulation conversion PWM→encoders)
 Sinon
     Mismatch: vérifier constantes conversion 
 ```
-
----
-
-## Avantages de Cette Approche
-
-###  Simplicité
--  Pas de PID en double (celui du control.py suffit)
--  Code simulation léger et maintenable
--  Une seule source de vérité pour le contrôle
-
-###  Réalisme
--  Utilise le vrai nœud control.py
--  Les encodeurs reflètent fidèlement la physique
--  Compatible 100% avec les nœuds réels
-
-###  Compatibilité
--  Works avec localization réelle
--  Works avec automatic réelle
--  Works avec console réelle
--  Peut être lancé en parallèle avec hardware réel
-
-###  Productivité
--  Développement sans robot
--  Tests rapides et reproductibles
--  Débogage deterministic
-
----
 
 ## Validation
 
@@ -370,54 +294,9 @@ PWM 255 (max)
 0.67 × 100 ≈ 67 pixels/s
 ```
 
-Si votre moteur réel a différent max RPM, adapter la constante !
+Adapter la constante !
 
 ---
-
-##  Prochaines Étapes
-
-1. **Build:**
-   ```bash
-   colcon build --packages-select simulation
-   ```
-
-2. **Test Simple:**
-   ```bash
-   ros2 run simulation simulation
-   ros2 run robot control
-   ros2 run robot console
-   # Taper z
-   ```
-
-3. **Valider:**
-   - [ ] Robot se déplace visuellement
-   - [ ] /robot/wheels reçu par simulation
-   - [ ] /robot/encoders publié avec valeurs sensées
-   - [ ] /robot/lidar publié avec obstacles
-
-4. **Intégrer:**
-   - [ ] Avec localization réelle
-   - [ ] Avec automatic réelle
-   - [ ] Avec vos algorithmes
-
----
-
-##  Fichiers Modifiés
-
-```
-src/simulation/simulation/simulation.py
-├─ Removed: WheelController class
-├─ Removed: command_callback
-├─ Updated: wheels_callback (PWM conversion)
-├─ Updated: publish_sensors (applique vitesses directement)
-├─ Kept: encoders calculation
-├─ Kept: lidar simulation
-├─ Kept: odometry
-└─ Kept: pygame visualization
-```
-
----
-
 ##  Comprendre le Flux
 
 ### De Console à Simulation (Manuel)
