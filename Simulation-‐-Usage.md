@@ -248,15 +248,6 @@ v (m/s) = RPM * 2π * WHEEL_RADIUS / 60
 Pour WHEEL_RADIUS = 0.04m :
 - 100 RPM = 0.419 m/s
 
-### Simulation vs Réalité
-
-| Aspect | Simulation | Réalité |
-|--------|-----------|---------|
-| Temps | Déterministe | Variable |
-| Physique | Pymunk 2D | Réel 3D |
-| Bruit | Aucun (optionnel) | Beaucoup |
-| Latence | ~0ms | ~50-100ms |
-| Erreurs | Théorique | Batterie, usure, etc. |
 
 ## Support
 
