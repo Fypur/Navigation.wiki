@@ -97,25 +97,12 @@ ros2 run simulation simulation
 # Terminal 2: Autonomous brain
 ros2 run robot automatic
 
-# Terminal 3: Console to trigger commands
-ros2 run robot console
-# Type: auto_enable on
-# Type: auto_goal 2.0 2.0
-# The virtual robot will navigate to the coordinates while avoiding virtual walls.
-```
-
-### Scenario C: Full Stack Testing (With Localization)
-Test the entire sensor fusion stack virtually.
-```bash
-ros2 run simulation simulation
+# Terminal 3: Localization brain
 ros2 run robot localization
-ros2 run robot console
-# As you drive manually or autonomously, the simulation publishes raw encoders/lidar.
-# Localization fuses them.
-# The Pygame window will show both the Ground Truth (white square) 
-# and the estimated position (blue circle) tracking each other, allowing you to visually monitor odometry drift.
-```
 
+# Terminal 4: Console to trigger commands
+ros2 run robot console
+```
 ---
 
 ## 7. Configuration & Tuning
