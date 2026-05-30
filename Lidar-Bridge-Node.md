@@ -32,7 +32,7 @@ Upon receiving a `LaserScan` message via the `scan_callback`, the node iterates 
 
 ### C. Continuous Publication
 The node ensures that both the main `/robot/lidar` and the `/robot/lidar_obstacles` topics are published at every scan cycle. 
-*Note: The obstacle topic is intentionally published even if the array is empty. This is a critical design choice allowing downstream path-planning nodes to know when the path is entirely clear of obstacles*.
+*Note: The obstacle topic is intentionally published even if the array is empty. This is choice allowing downstream path-planning nodes to know when the path is entirely clear of obstacles*.
 
 ---
 
