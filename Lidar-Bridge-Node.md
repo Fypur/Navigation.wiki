@@ -66,7 +66,7 @@ The following parameters can be configured at runtime (falling back to `robot_co
 
 You can easily visualize the Lidar output during development or debugging using the simulation tools:
 ```bash
-ros2 run simulation lidar_visualizer
+ros2 run visualization lidar_visualizer
 ```
 
 ---
