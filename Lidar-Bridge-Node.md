@@ -43,7 +43,7 @@ The C1 lidar always does a full spin before sending a message, so you can expect
 Upon receiving a `LaserScan` message via the `scan_callback`, the node iterates through the array of distances (`ranges`):
 1. **Validity Check:** It verifies if the distance $r$ is a finite number using `math.isfinite(r)` to filter out hardware errors or infinite readings.
 2. **Global Array:** Valid points are appended to the main arrays (`angles_all`, `dists_all`).
-3. **Obstacle Array:** If a valid distance $r \le \text{obstacle\_range}$, the point is simultaneously appended to the dedicated obstacle arrays (`angles_obs`, `dists_obs`).
+3. **Obstacle Array:** If a valid distance r < `obstacle_range`, the point is simultaneously appended to the dedicated obstacle arrays (`angles_obs`, `dists_obs`).
 
 ### C. Sensor-Optimized Quality of Service (QoS)
 To handle high-frequency sensor data efficiently, the node overrides the default ROS 2 QoS profile for its subscription. It uses a custom `SENSOR_QOS` profile configured with `BEST_EFFORT` reliability (better to drop an old packet than delay a new one) and `KEEP_LAST` history with `depth=1`.
