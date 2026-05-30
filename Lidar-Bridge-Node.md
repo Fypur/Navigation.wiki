@@ -28,7 +28,7 @@ To handle high-frequency sensor data efficiently, the node overrides the default
 Upon receiving a `LaserScan` message via the `scan_callback`, the node iterates through the array of distances (`ranges`). 
 1.  **Validity Check:** It first verifies if the distance $r$ is a finite number using `math.isfinite(r)` to filter out hardware errors or infinite readings.
 2.  **Global Array:** Valid points are appended to the main arrays (`angles_all`, `dists_all`).
-3.  **Obstacle Array:** If a valid distance $r \le \text{obstacle\_range}$, the point is simultaneously appended to the dedicated obstacle arrays (`angles_obs`, `dists_obs`).
+3.  **Obstacle Array:** If a valid distance $r \le `obstacle_range`$, the point is simultaneously appended to the dedicated obstacle arrays (`angles_obs`, `dists_obs`).
 
 ### C. Continuous Publication
 The node ensures that both the main `/robot/lidar` and the `/robot/lidar_obstacles` topics are published at every scan cycle. 
