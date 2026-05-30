@@ -99,7 +99,7 @@ To allow the robot to navigate beyond the area covered by its initial reference 
 ### Triggering an Update
 The node evaluates the linear and angular distance traveled since the last map update. A new global scan is merged into the reference if and only if:
 1. The linear displacement exceeds `LOC_DIST_THRESHOLD` **OR** the angular displacement exceeds `LOC_ANGLE_THRESHOLD`.
-2. The alignment quality of the current scan is excellent ($\text{Fitness} > \text{ICP_MAP_UPDATE_FITNESS}$).
+2. The alignment quality of the current scan is excellent (`Fitness` > `ICP_MAP_UPDATE_FITNESS`).
 
 ### Voxel Grid Downsampling Optimization
 Simply accumulating scans would cause an exponential growth in the number of points, saturating memory and making the ICP too slow for real-time processing. 
