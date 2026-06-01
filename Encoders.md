@@ -1,3 +1,9 @@
+## Encoder Lecture
+
+### sliding average
+
+### pigpio
+
 ## Raspi Pin Map
 
 
