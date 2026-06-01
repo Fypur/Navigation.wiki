@@ -1,7 +1,11 @@
 If you want to work with the arduino, there's a few things that you need to know.
 
+## Basic Setup
+
+The code on the arduino was made using VSCode and PlatformIO. You can also probably use Arduino IDE. Make sure to select Arduino UNO.
+
 ## WSL2 Setup
-If you work with WSL2, you need to forward the usb port connected to the arduino from windows over to wsl2 so that the code can be transmitted. This can be achieved through typing in powershell:
+In order to work with on the Arduino, you don't need to use WSL2 and can work directly on Windows. If you do need to work with WSL2 though (for example for testing serial communication), you need to forward the usb port connected to the arduino from windows over to wsl2 so that the code can be transmitted. This can be achieved through typing in powershell:
 ```bash
 usbipd list
 #Find the BUS-ID for the Arduino Uno, let's say for example it is 2-2
