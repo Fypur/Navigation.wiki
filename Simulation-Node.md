@@ -84,8 +84,6 @@ ros2 run simulation simulation
 
 # Terminal 2: Launch the remote control
 ros2 run robot console
-# Use z/s/q/d/a/e to drive. The virtual robot will move, 
-# and virtual sensors will publish realistic data.
 ```
 
 ### Scenario B: Autonomous Navigation Simulation
