@@ -76,35 +76,37 @@ DONT FORGET TO DO THIS BEFORE PASSING THE PROJECT:
 - Remove raspi ssh key from github
 
 ROS2 is supported on Ubuntu.
-If on Windows : Install WSL2 with ubuntu
-Install WSL2 extension for vscode
-Install ROS2
-read the ROS2 docs
+If on Windows :
+- Install WSL2 with Ubuntu
+- Install WSL2 extension for vscode
+- [Install ROS2](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
+- Read the [ROS2 docs](https://docs.ros.org/en/jazzy/index.html)
 
-To work using visual studio code : go to `Navigation/robot_ws`,
-(after having built for the first time) `source install/setup.py`
-then use code .
-This will make it so that you have the compiled messages (in python) into your workspace.
+To work using visual studio code :
+- Open a terminal in WSL2
+- cd to `Navigation/robot_ws`
+- run `colcon build --symlink-install`
+- `source install/setup.py`
+- then type `code .` to open vscode
+This will make it so that you have the compiled messages (in python) into your workspace. (So Pylance won't give you errors because is can't find where certain messages are)
 
 You can work with ros2 !
 
-To work with the raspi:
-Turn on the ethernet port and give an ip to raspi for ssh
+In order to work with the raspberry pi now :
+- Set up an SSH key to log into your github
+- Then everytime you make a change on your computer, push onto the github repo and pull from the pi
 
+Normally since you built with `--symlink-install`, you shouldn't have to build again unless you have new messages. You can just run the robot using the launch file. (`ros2 launch robot robot_launch.py`).
 
-then
-```bash
-ssh navigation@192.168.137.2
-```
-the password of the raspi is : `navigation`
-
-
-In order to send messages from WSL -> raspi and raspi -> WSL,
+If you run the robot and the visualizations on your own computer don't work, you probably have an issue with messages not being received through wifi to your computer.
 Match your ROS_DOMAIN_ID: Make sure both devices are operating on the same domain.
 ```bash
-export ROS_DOMAIN_ID=0 # Or whatever number you prefer, just keep it identical
+export ROS_DOMAIN_ID=0 # Make your ROS_DOMAIN_ID the same as the pi
 ```
-you need to deactivate your firewall for ros messages by running in a windows admin powershell
+
+If you're on windows, you need to deactivate your firewall for ros messages by running in a windows admin powershell.
 ```bash
 New-NetFirewallRule -DisplayName "ROS2 Discovery" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 7400-7500
 ```
+
+Sometimes this alone doesn't work, troubleshoot with Claude or smth.
