@@ -87,7 +87,7 @@ ros2 run robot console
 ```
 
 ### Scenario B: Autonomous Navigation Simulation
-Test the DWA algorithm safely in a virtual environment.
+Test the DWA algorithm
 ```bash
 # Terminal 1: Virtual world
 ros2 run simulation simulation
