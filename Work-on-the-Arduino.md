@@ -1,5 +1,3 @@
-If you want to work with the arduino, there's a few things that you need to know.
-
 ## Basic Setup
 
 The code on the arduino was made using VSCode and PlatformIO. You can also probably use Arduino IDE. Make sure to select Arduino UNO.
