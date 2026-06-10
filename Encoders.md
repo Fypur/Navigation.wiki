@@ -17,7 +17,9 @@
 ![GPIO Pin Map](https://www.raspberrypi.com/documentation/computers/images/GPIO.png?hash=335edaa0c254546813319d80556f842f)
 
 
-## Software-Based Drive Correction via Polynomial Regression
+## Initial Software-Based Drive Correction via Polynomial Regression
+
+We did this initially but it is not really important nowadays in order to operate the robot, feel free to read this paragraph though in order to understand what we did initially to correct drift.
 
 The robot initially exhibited a significant drift to the left because identical PWM signals resulted in varying wheel RPMs. To correct this, we [profiled the motor performance](https://docs.google.com/spreadsheets/d/10tjVdNmvFw78Esv9ruTor67rxDjw4UTeTHwLq8nGMzs/edit?gid=1785293800#gid=1785293800) by measuring the actual RPM of each wheel across a range of speeds (40–255).
 
