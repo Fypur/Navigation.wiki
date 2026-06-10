@@ -2,7 +2,12 @@
 
 ### sliding average
 
-### pigpio
+In order to make the robot read the encoders output fast and precise speed measurements, we used a sliding average, feel free to read the report for more.
+
+### pigpio and gpiozero
+
+The code that runs on the pi3 uses pigpio in order to read the encoders with a 1 microsecond delay, which is necessary so that readings are accurate. We did try to use GPIO and it wasn't fast enough. This is detailed in the report.
+On the Pi5, pigpio is not supported, we therefore used gpiozero which works wonders. You can check out the code by checking out into the pi5 branch.
 
 ## Raspi Pin Map
 
