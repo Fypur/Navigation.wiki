@@ -1,10 +1,8 @@
 # PID
 Each wheel has it's own little PID, the formula to calculate the PWM pulse is
 ```
-pwm = basePWM + kp * error + ki * accumulated_error + kd * derivative_error
+pwm = kp * error + ki * accumulated_error + kd * derivative_error
 ```
-
-``basePWM`` is the PWM calculated to match the RPM using the linear regression in the google sheets.
 
 ## Customizing the parameters
 
